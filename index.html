@@ -27,7 +27,7 @@ W.addEventListener('pageshow',show);W.addEventListener('focus',show);D.addEventL
 iv.call(W,function(){if(!hid)ctxs.forEach(function(c){if(c.__agWant&&c.state==='interrupted')pend=true})},2000);
 AG.hide=hide;AG.show=show})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="app-version" content="1.1.0-20261127">
+<meta name="app-version" content="1.2.0-20261127">
 <title>Zoe Bean 🍬💖</title>
 <meta name="description" content="Zoe Bean's Candy Adventure: a jelly-bean platformer for Zoe. Bounce through Gumdrop Meadow, Chocolate River and the Candy Castle, rescue baby beans, earn stars and dress up. A Games by Dad game.">
 <meta property="og:type" content="website"><meta property="og:title" content="Zoe Bean 🍬💖"><meta property="og:description" content="Bounce through candy worlds, rescue baby beans, earn stars and dress up Zoe Bean.">
@@ -46,9 +46,9 @@ canvas{display:block;position:fixed;left:0;top:0}
 <canvas id="c"></canvas>
 <div id="rot" onclick="this.style.display='none'"><span>📱↪️</span></div>
 <span id="fontwarm">Zoe Bean</span>
-<script src="src/audio.js?v=1.1.0-20261127"></script>
-<script src="src/art.js?v=1.1.0-20261127"></script>
-<script src="src/game.js?v=1.1.0-20261127"></script>
+<script src="src/audio.js?v=1.2.0-20261127"></script>
+<script src="src/art.js?v=1.2.0-20261127"></script>
+<script src="src/game.js?v=1.2.0-20261127"></script>
 <script>/*offline-sw*/(function(){if(!('serviceWorker' in navigator))return;function badge(){try{if(document.getElementById('offl'))return;var d=document.createElement('div');d.id='offl';d.textContent='\u2713 Ready offline';d.style.cssText='position:fixed;left:calc(200px + env(safe-area-inset-left,0px));top:calc(24px + env(safe-area-inset-top,0px));transform:none;background:rgba(46,125,50,.92);color:#fff;font:700 13px -apple-system,system-ui,sans-serif;padding:6px 12px;border-radius:16px;z-index:2147483647;pointer-events:none;transition:opacity .6s;box-shadow:0 2px 8px rgba(0,0,0,.25)';document.body.appendChild(d);setTimeout(function(){d.style.opacity='0'},2000);setTimeout(function(){d.remove()},2800)}catch(e){}}
 function check(){caches.match('index.html',{ignoreSearch:true}).then(function(r){if(r)badge()}).catch(function(){})}
 addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){if(navigator.serviceWorker.controller)check();else navigator.serviceWorker.addEventListener('controllerchange',check);navigator.serviceWorker.addEventListener('message',function(e){if(e.data==='offline-ready')check()})}).catch(function(){})})})();</script>

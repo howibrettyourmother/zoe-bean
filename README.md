@@ -20,6 +20,6 @@ Big **◀ 🏠 Back** pill top-left: in a level it pauses ("Keep playing / Map /
 Progress saves per kid in `localStorage` (`zb_<kid>_save`). `?kid=zoe|alex` picks the save and the hub to return to.
 
 ## Tech
-Plain canvas + WebAudio, no build step. `src/art.js` draws every character and prop with canvas paths (no photos). `src/game.js` is the game, `src/audio.js` the sound. The service worker precaches everything and is network-first for HTML/JS. Play time goes to the private kids-play-log as `zoe-bean`.
+Plain canvas + WebAudio, no build step. `src/art.js` draws the characters and props from AI-generated sprites in `g/` (with the original canvas-path drawings as fallback), and `src/game.js` layers them with photo parallax backdrops. `src/game.js` is the game, `src/audio.js` the sound. The service worker precaches everything and is network-first for HTML/JS. Play time goes to the private kids-play-log as `zoe-bean`.
 
 Test hooks only with `?test` (`window.__ZB`, with an autopilot used to confirm every level can be finished).
