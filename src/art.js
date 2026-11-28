@@ -63,7 +63,7 @@ function catFace(c,w,h,o){const ey=-h*0.56,ex=w*0.2,er=w*0.1;
 /* kind: 'zoe' | 'doodle' | 'baby'.  (x,y)=bottom centre, s=scale (1 => 84px tall). o: {sq, run, t, blink, mouth, outfit, col, flip, rot, alpha} */
 function bean(c,kind,x,y,s,o){o=o||{};const t=o.t||0,h=84,w=kind==='doodle'?68:62;
   c.save();c.translate(x,y);c.scale(s*(o.flip?-1:1),s);if(o.alpha!=null)c.globalAlpha=o.alpha;
-  const sq=o.sq||0;c.scale(1+sq*0.25,1-sq*0.25);if(o.rot){c.translate(0,-h/2);c.rotate(o.rot);c.translate(0,h/2)}
+  const sq=o.sq||0;c.scale(1+sq*0.34,1-sq*0.34);if(o.rot){c.translate(0,-h/2);c.rotate(o.rot);c.translate(0,h/2)}
   // shadow-free; feet
   const fp=o.run?Math.sin(t*16):0,p=kind==='zoe'?PAL.zoe:kind==='doodle'?PAL.doodle:PAL[o.col||'mint'];
   c.fillStyle=p[2];for(const sd of[-1,1]){c.beginPath();c.ellipse(sd*w*0.2+(sd===1?fp:-fp)*5,-3-Math.max(0,sd*fp)*5,w*0.14,h*0.06,0,0,TAU);c.fill()}
@@ -81,6 +81,10 @@ function bean(c,kind,x,y,s,o){o=o||{};const t=o.t||0,h=84,w=kind==='doodle'?68:6
     [[-0.18,-0.98,-0.12,-0.82],[0,-1.02,0,-0.84],[0.18,-0.98,0.12,-0.82]].forEach(q=>{c.beginPath();c.moveTo(w*q[0],h*q[1]);c.lineTo(w*q[2],h*q[3]);c.stroke()});
     for(const sd of[-1,1]){c.beginPath();c.moveTo(sd*w*0.5,-h*0.62);c.lineTo(sd*w*0.36,-h*0.6);c.stroke();c.beginPath();c.moveTo(sd*w*0.5,-h*0.5);c.lineTo(sd*w*0.38,-h*0.5);c.stroke()}
     c.fillStyle='rgba(255,250,240,.85)';c.beginPath();c.ellipse(0,-h*0.12,w*0.26,h*0.13,0,0,TAU);c.fill();c.restore()}
+  c.save();beanPath(c,w,h);c.clip();
+  const rim=c.createRadialGradient(0,-h*0.5,w*0.18,0,-h*0.5,w*0.62);rim.addColorStop(0,'rgba(255,255,255,0)');rim.addColorStop(0.78,'rgba(255,255,255,0)');rim.addColorStop(1,'rgba(255,255,255,.38)');c.fillStyle=rim;c.fillRect(-w,-h*1.1,w*2,h*1.2);
+  const bl=c.createLinearGradient(0,-h*0.3,0,0);bl.addColorStop(0,'rgba(255,255,255,0)');bl.addColorStop(1,kind==='doodle'?'rgba(255,225,150,.45)':'rgba(255,200,230,.5)');c.fillStyle=bl;c.fillRect(-w,-h*0.3,w*2,h*0.3);
+  c.restore();
   gloss(c,w,h);
   if(kind==='doodle')catFace(c,w,h,o);else face(c,w,h,{blink:o.blink,mouth:o.mouth,outfit:kind==='zoe'?o.outfit:null,kind});
   if(kind==='zoe')outfitFront(c,w,h,o.outfit||'bow',t);
