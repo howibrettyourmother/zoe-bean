@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script>/*audio-guard v1*/(function(){if(window.__AG)return;var W=window,D=document,ctxs=[],els=[],hid=false,was=[],wasEl=[],pend=false,iv=W.setInterval;
+var AG=W.__AG={hidden:function(){return hid},ctxs:ctxs,els:els,blocked:0};
+function reg(c){if(c&&ctxs.indexOf(c)<0){ctxs.push(c);if(c.state==='running')c.__agWant=true;try{c.addEventListener('statechange',function(){if(c.state==='running')c.__agWant=true;if(!hid&&c.__agWant&&(c.state==='interrupted'||c.state==='suspended'))pend=true})}catch(e){}}}
+['AudioContext','webkitAudioContext'].forEach(function(n){var B=W[n];if(!B)return;try{var P=B.prototype,r=P.resume;
+ W[n]=function(a,b){var c=arguments.length?new B(a):new B();reg(c);return c};W[n].prototype=P;try{Object.setPrototypeOf(W[n],B)}catch(e){}
+ P.resume=function(){reg(this);if(hid){this.__agWant=true;return Promise.resolve()}return r.apply(this,arguments)}}catch(e){}});
+var S=W.AudioScheduledSourceNode&&AudioScheduledSourceNode.prototype;[S,W.AudioBufferSourceNode&&AudioBufferSourceNode.prototype,W.OscillatorNode&&OscillatorNode.prototype].forEach(function(p){if(!p||!p.hasOwnProperty('start'))return;var st=p.start;
+ p.start=function(){reg(this.context);if(hid){AG.blocked++;return}return st.apply(this,arguments)}});
+var M=W.HTMLMediaElement&&HTMLMediaElement.prototype;if(M){var pl=M.play;M.play=function(){if(els.indexOf(this)<0)els.push(this);if(hid){AG.blocked++;return Promise.resolve()}return pl.apply(this,arguments)}}
+var ss=W.speechSynthesis;if(ss&&ss.speak){var sp=ss.speak.bind(ss);try{ss.speak=function(u){if(hid){AG.blocked++;return}return sp(u)}}catch(e){}}
+W.setInterval=function(f){var a=[].slice.call(arguments);if(typeof f==='function')a[0]=function(){if(!hid)return f.apply(this,arguments)};return iv.apply(W,a)};
+function allEls(){D.querySelectorAll('audio,video').forEach(function(e){if(els.indexOf(e)<0)els.push(e)});return els}
+function hide(){if(hid)return;hid=true;was=[];wasEl=[];
+ ctxs.forEach(function(c){try{if(c.state==='running'||c.state==='interrupted'||c.__agWant){was.push(c);c.__agWant=true}if(c.state!=='closed')c.suspend()}catch(e){}});
+ allEls().forEach(function(e){try{if(!e.paused){wasEl.push(e);e.pause()}}catch(e2){}});try{ss&&ss.cancel()}catch(e){}}
+function show(){if(!hid||D.visibilityState==='hidden')return;hid=false;
+ was.forEach(function(c){try{c.__agWant=true;if(c.state!=='closed')c.resume().catch(function(){pend=true});}catch(e){pend=true}});
+ wasEl.forEach(function(e){try{if(e.paused){var p=e.play();p&&p.catch&&p.catch(function(){pend=true})}}catch(e2){}});
+ setTimeout(function(){was.forEach(function(c){if(c.state!=='running'&&c.state!=='closed')pend=true})},300)}
+function kick(){if(!pend||hid)return;pend=false;ctxs.forEach(function(c){try{if(c.__agWant&&c.state!=='running'&&c.state!=='closed')c.resume()}catch(e){}});
+ wasEl.forEach(function(e){try{if(e.paused)e.play().catch(function(){})}catch(x){}});wasEl=[]}
+['touchstart','touchend','pointerdown','mousedown','keydown'].forEach(function(t){W.addEventListener(t,kick,{capture:true,passive:true})});
+D.addEventListener('visibilitychange',function(){D.visibilityState==='hidden'?hide():show()});
+W.addEventListener('pagehide',hide);D.addEventListener('freeze',hide);W.addEventListener('blur',function(){if(D.visibilityState==='hidden')hide()});
+W.addEventListener('pageshow',show);W.addEventListener('focus',show);D.addEventListener('resume',show);
+iv.call(W,function(){if(!hid)ctxs.forEach(function(c){if(c.__agWant&&c.state==='interrupted')pend=true})},2000);
+AG.hide=hide;AG.show=show})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="app-version" content="1.0.0-20261127">
+<title>Zoe Bean 🍬💖</title>
+<meta name="description" content="Zoe Bean's Candy Adventure: a jelly-bean platformer for Zoe. Bounce through Gumdrop Meadow, Chocolate River and the Candy Castle, rescue baby beans, earn stars and dress up. A Games by Dad game.">
+<meta property="og:type" content="website"><meta property="og:title" content="Zoe Bean 🍬💖"><meta property="og:description" content="Bounce through candy worlds, rescue baby beans, earn stars and dress up Zoe Bean.">
+<meta property="og:image" content="https://howibrettyourmother.github.io/zoe-bean/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://howibrettyourmother.github.io/zoe-bean/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://howibrettyourmother.github.io/zoe-bean/og.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Zoe Bean"><meta name="theme-color" content="#ff8fc4">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png"><link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png"><link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon-120.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<style>@font-face{font-family:Baloo;src:url(src/baloo.woff) format("woff");font-weight:400 900;font-display:swap}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffd6ee;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas{display:block;position:fixed;left:0;top:0}
+#rot{position:fixed;inset:0;z-index:2147483500;background:#ffd6ee;display:none;align-items:center;justify-content:center;font-size:90px}
+#fontwarm{position:absolute;left:-999px;font-family:Baloo;font-weight:900}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="rot" onclick="this.style.display='none'"><span>📱↪️</span></div>
+<span id="fontwarm">Zoe Bean</span>
+<script src="src/audio.js?v=1.0.0-20261127"></script>
+<script src="src/art.js?v=1.0.0-20261127"></script>
+<script src="src/game.js?v=1.0.0-20261127"></script>
+<script>/*offline-sw*/(function(){if(!('serviceWorker' in navigator))return;function badge(){try{if(document.getElementById('offl'))return;var d=document.createElement('div');d.id='offl';d.textContent='\u2713 Ready offline';d.style.cssText='position:fixed;left:calc(200px + env(safe-area-inset-left,0px));top:calc(24px + env(safe-area-inset-top,0px));transform:none;background:rgba(46,125,50,.92);color:#fff;font:700 13px -apple-system,system-ui,sans-serif;padding:6px 12px;border-radius:16px;z-index:2147483647;pointer-events:none;transition:opacity .6s;box-shadow:0 2px 8px rgba(0,0,0,.25)';document.body.appendChild(d);setTimeout(function(){d.style.opacity='0'},2000);setTimeout(function(){d.remove()},2800)}catch(e){}}
+function check(){caches.match('index.html',{ignoreSearch:true}).then(function(r){if(r)badge()}).catch(function(){})}
+addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){if(navigator.serviceWorker.controller)check();else navigator.serviceWorker.addEventListener('controllerchange',check);navigator.serviceWorker.addEventListener('message',function(e){if(e.data==='offline-ready')check()})}).catch(function(){})})})();</script>
+<script>/*sw-reload*/(function(){if(!('serviceWorker' in navigator))return;var sw=navigator.serviceWorker,had=!!sw.controller,done=false;
+sw.addEventListener('controllerchange',function(){if(!had){had=true;return}if(done)return;done=true;try{if(sessionStorage.swReloaded&&Date.now()-sessionStorage.swReloaded<10000)return;sessionStorage.swReloaded=Date.now()}catch(e){}location.reload()});
+function up(){if(sw.getRegistration)sw.getRegistration().then(function(g){if(g)g.update()}).catch(function(){})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')up()});})();</script>
+<script>/*kids-play*/setTimeout(function(){try{var L=localStorage,SS=sessionStorage,q=location.search,U='https://kids-play-log.brettwilson08.workers.dev/e',QK='kidsPlayQ',test=/[?&]tracktest\b/.test(q);
+if(/[?&]notrack\b/.test(q)){try{L.kidsNoTrack='1'}catch(x){}return}if(/[?&]track=1\b/.test(q))try{L.removeItem('kidsNoTrack')}catch(x){}
+if(!test&&(L.kidsNoTrack||navigator.webdriver||/headless|phantomjs|lighthouse|bot\b|crawler|spider/i.test(navigator.userAgent)))return;
+var g='zoe-bean';if(g==='zoes-princess-castle'&&/[?&]s=abc\b/.test(q))g='zoe-abc123';
+var k=(q.match(/[?&](?:kid|mode)=(alex|zoe)\b/)||[])[1];if(!k){try{k=L.kidsHub}catch(x){}}if(k!=='alex'&&k!=='zoe')k='zoe';
+var IDLE=60e3,GAP=600e3,ua=navigator.userAgent,tp=navigator.maxTouchPoints||0,sa=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches);
+var dv=(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1)?'ipad':/iPhone/.test(ua)?'iphone':/Android/.test(ua)?'android':/Mac/.test(ua)?'mac':/Win/.test(ua)?'win':/CrOS/.test(ua)?'cros':'other')+'-'+(sa?'app':/CriOS|Chrome/.test(ua)?'chrome':/FxiOS|Firefox/.test(ua)?'firefox':/Safari/.test(ua)?'safari':'web');
+var SK='kidsPlayS:'+g+':'+k,S=null,vis=document.visibilityState!=='hidden',mark=0,until=0,sent=-1,busy=0,lastIn=0;
+try{var o=JSON.parse(SS[SK]||'null');if(o&&o.s&&Date.now()-o.u<GAP){S=o;until=o.u;sent=o.ms}}catch(x){}
+function rd(){try{return JSON.parse(L[QK]||'{}')||{}}catch(x){return{}}}
+function wr(o){try{var ks=Object.keys(o);if(ks.length>200)ks.slice(0,ks.length-200).forEach(function(i){delete o[i]});L[QK]=JSON.stringify(o)}catch(x){}}
+function credit(n){if(S&&vis&&mark){var a=Math.min(n,until)-mark;if(a>0)S.ms+=a}mark=vis?n:0;if(S){S.u=until;try{SS[SK]=JSON.stringify(S)}catch(x){}}}
+function put(ty){var o=rd(),e={s:S.s,k:k,g:g,st:S.st,ms:Math.round(S.ms),ty:ty,d:dv};if(test)e.test=1;o[S.s]=e;wr(o);return o}
+function flush(o,end){o=o||rd();var ev=Object.keys(o).map(function(i){return o[i]});if(!ev.length||navigator.onLine===false)return;var b=JSON.stringify({v:2,ev:ev.slice(0,50)});
+ if(end){try{if(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})))return}catch(x){}}
+ if(busy&&!end)return;busy=1;try{fetch(U,{method:'POST',body:b,keepalive:true,mode:'cors',cache:'no-store',credentials:'omit',headers:{'Content-Type':'text/plain'}}).then(function(r){busy=0;if(!r.ok)return;var n=rd();ev.forEach(function(e){var c=n[e.s];if(c&&c.ms===e.ms)delete n[e.s]});wr(n)},function(){busy=0})}catch(x){busy=0}}
+function save(ty,end){if(!S)return;var m=Math.round(S.ms);if(m===sent&&ty!=='launch')return;sent=m;flush(put(ty),end)}
+function inp(){var n=Date.now();if(n-lastIn<250)return;lastIn=n;if(!vis){vis=true;mark=n}credit(n);
+ if(!S||n-until>GAP){if(S)save('hb',1);S={s:n.toString(36)+Math.random().toString(36).slice(2,8),st:n,ms:0,u:0};sent=-1;mark=n;setTimeout(function(){credit(Date.now());save('launch')},5000)}
+ until=n+IDLE;credit(n)}
+['pointerdown','touchstart','keydown','mousedown','wheel'].forEach(function(t){addEventListener(t,inp,{capture:true,passive:true})});
+setInterval(function(){if(!vis||!S)return;credit(Date.now());save('hb')},30000);
+function hide(){if(!vis)return;credit(Date.now());vis=false;mark=0;save('end',1)}
+function show(){if(vis)return;vis=true;mark=Date.now()}
+document.addEventListener('visibilitychange',function(){try{document.visibilityState==='hidden'?hide():show()}catch(x){}});
+addEventListener('pagehide',function(){try{hide()}catch(x){}});addEventListener('pageshow',function(){try{if(document.visibilityState!=='hidden')show()}catch(x){}});
+addEventListener('online',function(){try{flush()}catch(x){}});if(Object.keys(rd()).length)flush();
+}catch(x){}},0);</script>
+</body></html>
